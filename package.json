@@ -1,0 +1,16 @@
+{
+  "name": "generative-ui-experiment",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"runtime,agent,ui\" -c \"blue,green,magenta\" \"pnpm --filter @generative-ui/runtime dev\" \"cd apps/agent && uv run main.py\" \"pnpm --filter @generative-ui/ui dev\"",
+    "dev:ui": "pnpm --filter @generative-ui/ui dev",
+    "dev:runtime": "pnpm --filter @generative-ui/runtime dev",
+    "dev:agent": "cd apps/agent && uv run main.py",
+    "build": "pnpm -r build",
+    "install:agent": "cd apps/agent && uv sync"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "packageManager": "pnpm@10.7.0"
+}
